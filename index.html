@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3° Interhouse de IT — Rúbricas de Evaluación</title>
+  
+  <!-- Modern Typography from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Premium CSS Variables / Design Tokens */
+    :root {
+      /* Theme colors - Light Mode Default */
+      --bg-app: #f1f5f9;
+      --bg-panel: #ffffff;
+      --bg-panel-hover: #f8fafc;
+      --bg-panel-active: #e2e8f0;
+      
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-tertiary: #94a3b8;
+      
+      --border-color: #cbd5e1;
+      --border-color-light: #e2e8f0;
+      
+      --accent-primary: #6366f1; /* Indigo */
+      --accent-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+      --accent-glow: rgba(99, 102, 241, 0.15);
+      
+      /* Card backgrounds */
+      --card-bg-arduino: rgba(0, 135, 138, 0.08);
+      --card-border-arduino: rgba(0, 135, 138, 0.25);
+      --card-color-arduino: #007678;
+
+      --card-bg-camiseta: rgba(245, 158, 11, 0.08);
+      --card-border-camiseta: rgba(245, 158, 11, 0.25);
+      --card-color-camiseta: #b45309;
+
+      --card-bg-cancion: rgba(16, 185, 129, 0.08);
+      --card-border-cancion: rgba(16, 185, 129, 0.25);
+      --card-color-cancion: #047857;
+
+      --card-bg-video: rgba(239, 68, 68, 0.08);
+      --card-border-video: rgba(239, 68, 68, 0.25);
+      --card-color-video: #b91c1c;
+
+      --card-bg-juego: rgba(99, 102, 241, 0.08);
+      --card-border-juego: rgba(99, 102, 241, 0.25);
+      --card-color-juego: #4338ca;
+      
+      /* Layout & Shadows */
+      --shadow-sm: 0 2px 4px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 16px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 16px 32px rgba(15, 23, 42, 0.08);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Dark Mode variables */
+    body.dark-theme {
+      --bg-app: #090d16;
+      --bg-panel: #0f172a;
+      --bg-panel-hover: #1e293b;
+      --bg-panel-active: #334155;
+      
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-tertiary: #64748b;
+      
+      --border-color: #1e293b;
+      --border-color-light: #1e293b;
+      
+      --accent-primary: #818cf8; /* Light Indigo */
+      --accent-gradient: linear-gradient(135deg, #818cf8 0%, #a78bfa 100%);
+      --accent-glow: rgba(129, 140, 248, 0.25);
+
+      --card-bg-arduino: rgba(0, 180, 184, 0.1);
+      --card-border-arduino: rgba(0, 180, 184, 0.3);
+      --card-color-arduino: #2dd4bf;
+
+      --card-bg-camiseta: rgba(251, 191, 36, 0.1);
+      --card-border-camiseta: rgba(251, 191, 36, 0.3);
+      --card-color-camiseta: #fbbf24;
+
+      --card-bg-cancion: rgba(52, 211, 153, 0.1);
+      --card-border-cancion: rgba(52, 211, 153, 0.3);
+      --card-color-cancion: #34d399;
+
+      --card-bg-video: rgba(248, 113, 113, 0.1);
+      --card-border-video: rgba(248, 113, 113, 0.3);
+      --card-color-video: #f87171;
+
+      --card-bg-juego: rgba(129, 140, 248, 0.1);
+      --card-border-juego: rgba(129, 140, 248, 0.3);
+      --card-color-juego: #818cf8;
+
+      --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.2);
+      --shadow-md: 0 8px 16px rgba(0, 0, 0, 0.3);
+      --shadow-lg: 0 16px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Reset & General Styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.3s, color 0.3s;
+      overflow: hidden;
+    }
+
+    /* Custom Scrollbar for Parent page */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-app);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--bg-panel-active);
+      border-radius: 5px;
+      border: 2px solid var(--bg-app);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--text-tertiary);
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+    }
+
+    /* Top Premium Navbar */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background-color: var(--bg-panel);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      z-index: 10;
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(8px);
+      background-color: rgba(255, 255, 255, 0.8);
+      transition: background-color 0.3s, border-color 0.3s;
+    }
+
+    body.dark-theme .top-bar {
+      background-color: rgba(15, 23, 42, 0.8);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      font-size: 1.8rem;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 8px rgba(99, 102, 241, 0.3));
+      animation: pulse 2s infinite ease-in-out;
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-subtitle {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Actions area in header */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* Elegant Theme Toggle Button */
+    .theme-toggle-btn {
+      background: var(--bg-panel-hover);
+      border: 1px solid var(--border-color);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .theme-toggle-btn:hover {
+      background: var(--bg-panel-active);
+      color: var(--accent-primary);
+      transform: rotate(15deg);
+    }
+
+    .theme-toggle-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: var(--transition);
+    }
+
+    .theme-toggle-btn .sun-icon {
+      position: absolute;
+      transform: translateY(40px);
+      opacity: 0;
+    }
+
+    body.dark-theme .theme-toggle-btn .sun-icon {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    body.dark-theme .theme-toggle-btn .moon-icon {
+      transform: translateY(-40px);
+      opacity: 0;
+    }
+
+    /* Main Dashboard Layout */
+    .dashboard-container {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      flex: 1 1 0;
+      min-height: 0; /* critical for flex children to shrink below content size */
+      overflow: hidden;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      background-color: var(--bg-panel);
+      border-right: 1px solid var(--border-color);
+      padding: 1.5rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      overflow-y: auto;
+      transition: var(--transition);
+    }
+
+    .sidebar-title {
+      font-size: 0.85rem;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 600;
+      padding-left: 8px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      list-style: none;
+    }
+
+    /* Rubric Card Buttons */
+    .nav-item-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color-light);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-item-btn::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      border-top-left-radius: var(--radius-md);
+      border-bottom-left-radius: var(--radius-md);
+      background: transparent;
+      transition: var(--transition);
+    }
+
+    .nav-item-btn:hover {
+      background: var(--bg-panel-hover);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Dynamic Button-specific Themes and Accents */
+    .nav-item-btn[data-challenge="arduino"] .item-icon-wrapper {
+      background-color: var(--card-bg-arduino);
+      border: 1px solid var(--card-border-arduino);
+      color: var(--card-color-arduino);
+    }
+    .nav-item-btn[data-challenge="camiseta"] .item-icon-wrapper {
+      background-color: var(--card-bg-camiseta);
+      border: 1px solid var(--card-border-camiseta);
+      color: var(--card-color-camiseta);
+    }
+    .nav-item-btn[data-challenge="cancion"] .item-icon-wrapper {
+      background-color: var(--card-bg-cancion);
+      border: 1px solid var(--card-border-cancion);
+      color: var(--card-color-cancion);
+    }
+    .nav-item-btn[data-challenge="video"] .item-icon-wrapper {
+      background-color: var(--card-bg-video);
+      border: 1px solid var(--card-border-video);
+      color: var(--card-color-video);
+    }
+    .nav-item-btn[data-challenge="juego"] .item-icon-wrapper {
+      background-color: var(--card-bg-juego);
+      border: 1px solid var(--card-border-juego);
+      color: var(--card-color-juego);
+    }
+
+    /* Active States */
+    .nav-item-btn.active {
+      background: var(--bg-panel-hover);
+      border-color: var(--accent-primary);
+      box-shadow: 0 4px 20px var(--accent-glow);
+    }
+
+    .nav-item-btn.active::before {
+      background: var(--accent-gradient);
+      width: 5px;
+    }
+
+    .item-icon-wrapper {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .nav-item-btn:hover .item-icon-wrapper {
+      transform: scale(1.05);
+    }
+
+    .item-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex-grow: 1;
+      min-width: 0; /* allows text truncation */
+    }
+
+    .item-cat {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-tertiary);
+    }
+
+    .item-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .item-pts-badge {
+      background: var(--bg-panel-active);
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 20px;
+      white-space: nowrap;
+      border: 1px solid var(--border-color);
+    }
+
+    .nav-item-btn.active .item-pts-badge {
+      background: var(--accent-gradient);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    /* Main Panel Display */
+    .main-panel {
+      padding: 1.25rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      overflow-y: auto;
+      min-height: 0;
+    }
+
+    /* Interactive Alert Box for Local CORS warnings */
+    .cors-warning {
+      display: none;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid #f59e0b;
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      color: #78350f;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    body.dark-theme .cors-warning {
+      background: linear-gradient(135deg, #1e1b4b 0%, #1e1510 100%);
+      border-color: #d97706;
+      color: #fbbf24;
+    }
+
+    .cors-warning-icon {
+      font-size: 1.25rem;
+      margin-top: 2px;
+    }
+
+    /* Selected Challenge Information Header Card */
+    .challenge-card {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.5rem;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .challenge-card::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 8px;
+      background: var(--accent-gradient);
+    }
+
+    .challenge-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-grow: 1;
+    }
+
+    .challenge-pill {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .challenge-card[data-active="arduino"] .challenge-pill {
+      background-color: var(--card-bg-arduino);
+      color: var(--card-color-arduino);
+    }
+    .challenge-card[data-active="camiseta"] .challenge-pill {
+      background-color: var(--card-bg-camiseta);
+      color: var(--card-color-camiseta);
+    }
+    .challenge-card[data-active="cancion"] .challenge-pill {
+      background-color: var(--card-bg-cancion);
+      color: var(--card-color-cancion);
+    }
+    .challenge-card[data-active="video"] .challenge-pill {
+      background-color: var(--card-bg-video);
+      color: var(--card-color-video);
+    }
+    .challenge-card[data-active="juego"] .challenge-pill {
+      background-color: var(--card-bg-juego);
+      color: var(--card-color-juego);
+    }
+
+    .challenge-name {
+      font-size: 1.5rem;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .challenge-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      max-width: 800px;
+    }
+
+    .challenge-stats {
+      display: flex;
+      gap: 12px;
+    }
+
+    .stat-badge {
+      background: var(--bg-panel-hover);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 10px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 80px;
+    }
+
+    .stat-label {
+      font-size: 0.65rem;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin-bottom: 2px;
+    }
+
+    .stat-val {
+      font-size: 1.25rem;
+      font-weight: 700;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    /* Content Area with Iframe & Skeleton */
+    .rubric-viewer-container {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      flex: 1 1 0;
+      min-height: 0;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    /* Loading Shimmer Skeleton */
+    .loading-skeleton {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: var(--bg-panel);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 40px;
+      z-index: 5;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+
+    .loading-skeleton.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .skeleton-line {
+      height: 20px;
+      background: linear-gradient(90deg, var(--bg-panel-hover) 25%, var(--bg-panel-active) 37%, var(--bg-panel-hover) 63%);
+      background-size: 400% 100%;
+      animation: skeleton-shimmer 1.4s ease infinite;
+      border-radius: 4px;
+    }
+
+    .skeleton-line.h-title {
+      height: 32px;
+      width: 60%;
+      border-radius: var(--radius-sm);
+    }
+    .skeleton-line.h-sub {
+      width: 40%;
+      margin-bottom: 20px;
+    }
+    .skeleton-line.w-full { width: 100%; }
+    .skeleton-line.w-3-4 { width: 75%; }
+    .skeleton-line.w-1-2 { width: 50%; }
+
+    .skeleton-card {
+      height: 120px;
+      background: linear-gradient(90deg, var(--bg-panel-hover) 25%, var(--bg-panel-active) 37%, var(--bg-panel-hover) 63%);
+      background-size: 400% 100%;
+      animation: skeleton-shimmer 1.4s ease infinite;
+      border-radius: var(--radius-md);
+      width: 100%;
+      margin-bottom: 15px;
+    }
+
+    /* The actual Embedded Rubric Iframe */
+    .rubric-iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      transition: opacity 0.3s ease;
+      opacity: 0;
+    }
+
+    .rubric-iframe.ready {
+      opacity: 1;
+    }
+
+    /* Animations */
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 2px 8px rgba(99, 102, 241, 0.3));
+      }
+      50% {
+        transform: scale(1.05);
+        filter: drop-shadow(0 4px 16px rgba(99, 102, 241, 0.5));
+      }
+    }
+
+    @keyframes skeleton-shimmer {
+      0% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    /* Footer styling */
+    .footer {
+      text-align: center;
+      padding: 0.6rem 1rem;
+      font-size: 0.75rem;
+      color: var(--text-tertiary);
+      border-top: 1px solid var(--border-color);
+      background-color: var(--bg-panel);
+      flex-shrink: 0;
+      transition: background-color 0.3s, border-color 0.3s;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 950px) {
+      .dashboard-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        padding: 1.25rem;
+      }
+
+      .nav-list {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 8px;
+        scroll-snap-type: x mandatory;
+      }
+
+      .nav-item-btn {
+        min-width: 260px;
+        scroll-snap-align: start;
+        flex-shrink: 0;
+      }
+      
+      .main-panel {
+        padding: 1.25rem 1rem;
+      }
+      
+      .challenge-card {
+        padding: 1.25rem;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .challenge-stats {
+        width: 100%;
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Premium Bar -->
+  <header class="top-bar">
+    <div class="brand">
+      <div class="brand-icon">🏆</div>
+      <div>
+        <h1 class="brand-title">3° Interhouse de IT</h1>
+        <div class="brand-subtitle">San Lucas HSM - Rúbricas del Jurado</div>
+      </div>
+    </div>
+    
+    <div class="header-actions">
+      <!-- Dark/Light Theme Toggle -->
+      <button class="theme-toggle-btn" id="theme-toggle" title="Cambiar tema (Modo Oscuro / Claro)" aria-label="Cambiar tema">
+        <!-- Moon Icon (for Light theme) -->
+        <svg class="moon-icon" viewBox="0 0 24 24">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <!-- Sun Icon (for Dark theme) -->
+        <svg class="sun-icon" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Dashboard Shell -->
+  <main class="dashboard-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <h2 class="sidebar-title">Desafíos del Torneo</h2>
+      <nav>
+        <ul class="nav-list">
+          
+          <li>
+            <button class="nav-item-btn active" data-challenge="arduino" data-file="rubrica_interhouse_arduino_dibu_v2.html">
+              <div class="item-icon-wrapper">🧤</div>
+              <div class="item-info">
+                <span class="item-cat">Arduino & Hardware</span>
+                <span class="item-title">El Dibu en Arduino</span>
+              </div>
+              <span class="item-pts-badge">50+5 pts</span>
+            </button>
+          </li>
+          
+          <li>
+            <button class="nav-item-btn" data-challenge="camiseta" data-file="rubrica_interhouse_camiseta_house.html">
+              <div class="item-icon-wrapper">👕</div>
+              <div class="item-info">
+                <span class="item-cat">Diseño Gráfico</span>
+                <span class="item-title">Camiseta del House</span>
+              </div>
+              <span class="item-pts-badge">50 pts</span>
+            </button>
+          </li>
+          
+          <li>
+            <button class="nav-item-btn" data-challenge="cancion" data-file="rubrica_interhouse_cancion_ia.html">
+              <div class="item-icon-wrapper">🎵</div>
+              <div class="item-info">
+                <span class="item-cat">Inteligencia Artificial</span>
+                <span class="item-title">Canción de Aliento</span>
+              </div>
+              <span class="item-pts-badge">50 pts</span>
+            </button>
+          </li>
+          
+          <li>
+            <button class="nav-item-btn" data-challenge="video" data-file="rubrica_interhouse_video_gol_historico.html">
+              <div class="item-icon-wrapper">🎬</div>
+              <div class="item-info">
+                <span class="item-cat">Producción de Video</span>
+                <span class="item-title">Video Gol Histórico</span>
+              </div>
+              <span class="item-pts-badge">50 pts</span>
+            </button>
+          </li>
+          
+          <li>
+            <button class="nav-item-btn" data-challenge="juego" data-file="rubrica_interhouse_videojuego_futbol_cenital.html">
+              <div class="item-icon-wrapper">🎮</div>
+              <div class="item-info">
+                <span class="item-cat">Programación de Juegos</span>
+                <span class="item-title">Videojuego Cenital</span>
+              </div>
+              <span class="item-pts-badge">50 pts</span>
+            </button>
+          </li>
+          
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Workspace -->
+    <section class="main-panel">
+      
+      <!-- CORS warning description (shown under file:// protocol) -->
+      <div class="cors-warning" id="cors-message">
+        <span class="cors-warning-icon">💡</span>
+        <div>
+          <strong>Información de Visualización Local:</strong> Estás ejecutando esta página desde el protocolo local <code>file://</code>. 
+          Las rúbricas se cargan perfectamente, pero para disfrutar del modo oscuro sincronizado y un ajuste dinámico automático, 
+          iniciá este proyecto a través de un servidor web local (ej. la extensión Live Server de VS Code o corriendo un servidor web simple).
+        </div>
+      </div>
+
+      <!-- Active Challenge Details Header -->
+      <div class="challenge-card" id="challenge-header" data-active="arduino">
+        <div class="challenge-meta">
+          <span class="challenge-pill" id="challenge-type">Arduino & Hardware</span>
+          <h2 class="challenge-name" id="challenge-name-display">El Dibu Martínez en Arduino — Arquero con servomotor</h2>
+          <p class="challenge-desc" id="challenge-desc-display">Desafío de programación física. Servo que ataja penales con modalidad de control automática (sensor de luz LDR) o manual (botones físicos) sobre una maqueta provista. Evaluación grupal con demo en vivo.</p>
+        </div>
+        
+        <div class="challenge-stats">
+          <div class="stat-badge">
+            <span class="stat-label">Puntaje Máx</span>
+            <span class="stat-val" id="challenge-points">55 pts</span>
+          </div>
+          <div class="stat-badge">
+            <span class="stat-label">Criterios</span>
+            <span class="stat-val">5</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Viewer Container -->
+      <div class="rubric-viewer-container">
+        <!-- Shimmering Skeleton Loader -->
+        <div class="loading-skeleton" id="skeleton-loader">
+          <div class="skeleton-line h-title"></div>
+          <div class="skeleton-line h-sub"></div>
+          <div class="skeleton-line w-full"></div>
+          <div class="skeleton-line w-3-4"></div>
+          <div class="skeleton-line w-1-2"></div>
+          <div class="skeleton-card" style="margin-top: 30px;"></div>
+          <div class="skeleton-card"></div>
+        </div>
+        
+        <!-- Interactive Rubric Target Frame -->
+        <iframe class="rubric-iframe" id="rubric-frame" src="rubrica_interhouse_arduino_dibu_v2.html" title="Rubrica activa"></iframe>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Premium Footer -->
+  <footer class="footer">
+    <p>© 2026 Torneo Interhouse de Informática y Tecnología. Todos los derechos reservados.</p>
+  </footer>
+
+  <script>
+    // State Metadata of Challenges
+    const challengesMeta = {
+      arduino: {
+        name: "El Dibu Martínez en Arduino — Arquero con servomotor",
+        type: "Arduino & Hardware",
+        desc: "Desafío de programación física. Conectar un circuito con Arduino y servomotor capaz de atajar penales de forma automática (con sensor LDR) o manual (con botones físicos). Evaluación grupal con defensa en vivo.",
+        points: "50+5 pts"
+      },
+      camiseta: {
+        name: "Desafío: Diseño de camiseta del House para el Mundial",
+        type: "Diseño Gráfico",
+        desc: "Creación y diseño de una camiseta para el mundial que vincule la Selección Argentina, el mundial de fútbol y la identidad visual de cada House. Presentación oral grupal y justificación ante el jurado.",
+        points: "50 pts"
+      },
+      cancion: {
+        name: "Desafío: Canción con IA para alentar a la Selección",
+        type: "Inteligencia Artificial",
+        desc: "Producción musical utilizando herramientas de IA generativa para crear un tema de aliento de la Selección. La canción debe contener valores e identidad del House e integrar un proceso de prompting reflexivo.",
+        points: "50 pts"
+      },
+      video: {
+        name: "Desafío: Video con IA de un gol histórico de la Selección",
+        type: "Producción de Video",
+        desc: "Generación y edición de un video histórico de la Selección Argentina empleando Inteligencia Artificial. Requiere un relato emotivo con precisión histórica verificable (jugador, partido, año) de mínimo 6 segundos.",
+        points: "50 pts"
+      },
+      juego: {
+        name: "Desafío: Videojuego de fútbol con IA agéntica — Vista cenital 6 vs 6",
+        type: "Programación de Juegos",
+        desc: "Desarrollo de un videojuego interactivo con vista superior (cenital) en formato de 6 contra 6 con una duración de partido máxima de 3 minutos. Desarrollado e iterado mediante asistentes e IAs agénticas.",
+        points: "50 pts"
+      }
+    };
+
+    // DOM Elements
+    const body = document.body;
+    const themeToggle = document.getElementById('theme-toggle');
+    const rubricFrame = document.getElementById('rubric-frame');
+    const skeletonLoader = document.getElementById('skeleton-loader');
+    
+    const challengeHeader = document.getElementById('challenge-header');
+    const challengeType = document.getElementById('challenge-type');
+    const challengeNameDisplay = document.getElementById('challenge-name-display');
+    const challengeDescDisplay = document.getElementById('challenge-desc-display');
+    const challengePoints = document.getElementById('challenge-points');
+    const corsMessage = document.getElementById('cors-message');
+
+    // Navigation setup
+    const navButtons = document.querySelectorAll('.nav-item-btn');
+
+    // Initialize System-Default Theme (Dark Mode Preferred)
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      body.classList.add('dark-theme');
+    } else {
+      // Check if there is a saved setting in localStorage
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'dark') {
+        body.classList.add('dark-theme');
+      } else if (savedTheme === 'light') {
+        body.classList.remove('dark-theme');
+      } else {
+        // Default to dark theme for that premium vibe
+        body.classList.add('dark-theme');
+      }
+    }
+
+    // Check if loaded on file:// protocol
+    if (window.location.protocol === 'file:') {
+      corsMessage.style.display = 'flex';
+    }
+
+    // Toggle Theme Click Event
+    themeToggle.addEventListener('click', () => {
+      body.classList.toggle('dark-theme');
+      const currentTheme = body.classList.contains('dark-theme') ? 'dark' : 'light';
+      localStorage.setItem('theme', currentTheme);
+      
+      // Instantly propagate theme down to active iframe
+      syncIframeTheme(rubricFrame);
+    });
+
+    // Navigation Tab Switching Logic
+    navButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (btn.classList.contains('active')) return;
+        
+        // Remove active state from current button
+        document.querySelector('.nav-item-btn.active').classList.remove('active');
+        btn.classList.add('active');
+        
+        const challenge = btn.dataset.challenge;
+        const filename = btn.dataset.file;
+        
+        // Display Loading skeleton immediately
+        skeletonLoader.classList.remove('hidden');
+        rubricFrame.classList.remove('ready');
+        
+        // Update Challenge Meta Data Card
+        updateChallengeHeader(challenge);
+        
+        // Change Iframe source
+        rubricFrame.src = filename;
+      });
+    });
+
+    // Update Challenge Meta Header Card
+    function updateChallengeHeader(key) {
+      const data = challengesMeta[key];
+      challengeHeader.setAttribute('data-active', key);
+      challengeType.textContent = data.type;
+      challengeNameDisplay.textContent = data.name;
+      challengeDescDisplay.textContent = data.desc;
+      challengePoints.textContent = data.points;
+    }
+
+    // Synchronize Host Page Theme Colors and Custom Scrollbar styles into Iframe
+    function syncIframeTheme(iframe) {
+      try {
+        const doc = iframe.contentDocument || iframe.contentWindow.document;
+        if (!doc) return;
+        
+        const root = doc.documentElement;
+        const isDark = body.classList.contains('dark-theme');
+        
+        if (isDark) {
+          root.style.setProperty('--color-text-primary', '#f8fafc');
+          root.style.setProperty('--color-text-secondary', '#94a3b8');
+          root.style.setProperty('--color-text-tertiary', '#64748b');
+          root.style.setProperty('--color-background-primary', '#0f172a');
+          root.style.setProperty('--color-background-secondary', '#1e293b');
+          root.style.setProperty('--color-border-secondary', '#334155');
+          root.style.setProperty('--color-border-tertiary', '#1e293b');
+        } else {
+          root.style.setProperty('--color-text-primary', '#1e293b');
+          root.style.setProperty('--color-text-secondary', '#475569');
+          root.style.setProperty('--color-text-tertiary', '#64748b');
+          root.style.setProperty('--color-background-primary', '#ffffff');
+          root.style.setProperty('--color-background-secondary', '#f8fafc');
+          root.style.setProperty('--color-border-secondary', '#cbd5e1');
+          root.style.setProperty('--color-border-tertiary', '#e2e8f0');
+        }
+        
+        // Apply comfortable padding to the rubric contents inside the container
+        const wrap = doc.querySelector('.rubrica-wrap');
+        if (wrap) {
+          wrap.style.padding = '1.5rem';
+        }
+
+        // Inject custom scrollbar style that updates dynamically with the theme
+        let scrollbarStyle = doc.getElementById('custom-scrollbar-style');
+        if (!scrollbarStyle) {
+          scrollbarStyle = doc.createElement('style');
+          scrollbarStyle.id = 'custom-scrollbar-style';
+          doc.head.appendChild(scrollbarStyle);
+        }
+        scrollbarStyle.textContent = `
+          html, body {
+            overflow-y: auto !important;
+            scrollbar-width: thin;
+            scrollbar-color: ${isDark ? '#334155 #0f172a' : '#cbd5e1 #ffffff'};
+          }
+          ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+          }
+          ::-webkit-scrollbar-track {
+            background: ${isDark ? '#0f172a' : '#ffffff'};
+          }
+          ::-webkit-scrollbar-thumb {
+            background: ${isDark ? '#334155' : '#cbd5e1'};
+            border-radius: 4px;
+            border: 2px solid ${isDark ? '#0f172a' : '#ffffff'};
+          }
+          ::-webkit-scrollbar-thumb:hover {
+            background: ${isDark ? '#475569' : '#94a3b8'};
+          }
+        `;
+      } catch (e) {
+        // Browser block on local file system - Handled gracefully via inner media queries in files
+      }
+    }
+
+    // Iframe Load Event Handler
+    rubricFrame.addEventListener('load', () => {
+      // Sync styles & scrollbars
+      syncIframeTheme(rubricFrame);
+      
+      // Hide skeleton, show frame
+      skeletonLoader.classList.add('hidden');
+      rubricFrame.classList.add('ready');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,514 @@
+
+<style>
+  :root {
+    --color-text-primary: #1e293b;
+    --color-text-secondary: #475569;
+    --color-text-tertiary: #64748b;
+    --color-background-primary: #ffffff;
+    --color-background-secondary: #f8fafc;
+    --color-border-secondary: #cbd5e1;
+    --color-border-tertiary: #e2e8f0;
+    --border-radius-md: 8px;
+    --border-radius-lg: 12px;
+    --font-sans: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-text-primary: #f8fafc;
+      --color-text-secondary: #94a3b8;
+      --color-text-tertiary: #64748b;
+      --color-background-primary: #0f172a;
+      --color-background-secondary: #1e293b;
+      --color-border-secondary: #334155;
+      --color-border-tertiary: #1e293b;
+    }
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-background-primary);
+    color: var(--color-text-primary);
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+
+  .rubrica-wrap { padding: 1.5rem 0; }
+
+  .header { margin-bottom: 2rem; }
+  .header-top { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
+  .badge-comp { background: #1a3a6e; color: #c8d8f5; font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: 20px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .badge-arduino { background: #00878a22; color: #005f61; border: 0.5px solid #00878a55; font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: 20px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .title { font-size: 20px; font-weight: 500; color: var(--color-text-primary); line-height: 1.3; }
+  .subtitle { font-size: 13px; color: var(--color-text-secondary); margin-top: 4px; }
+
+  .modalidad-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1.5rem; }
+  .modalidad-card { background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 0.75rem 1rem; }
+  .modalidad-label { font-size: 10px; font-weight: 500; color: var(--color-text-tertiary); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+  .modalidad-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 3px; }
+  .modalidad-desc { font-size: 12px; color: var(--color-text-secondary); line-height: 1.5; }
+
+  .puntaje-total { display: flex; gap: 12px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .pt-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 0.75rem 1.25rem; flex: 1; min-width: 110px; }
+  .pt-label { font-size: 11px; color: var(--color-text-tertiary); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+  .pt-val { font-size: 22px; font-weight: 500; color: var(--color-text-primary); }
+  .pt-sub { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+
+  .alerta-box { background: #fff8e1; border: 0.5px solid #f0c040; border-radius: var(--border-radius-md); padding: 0.75rem 1rem; margin-bottom: 1.5rem; display: flex; gap: 10px; align-items: flex-start; }
+  .alerta-icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+  .alerta-text { font-size: 12px; color: #5a4000; line-height: 1.6; }
+  .alerta-text strong { font-weight: 500; }
+
+  .nivel-legend { display: flex; gap: 8px; margin-bottom: 1.5rem; flex-wrap: wrap; align-items: center; }
+  .nivel-legend-label { font-size: 12px; color: var(--color-text-secondary); margin-right: 4px; }
+  .nivel-pill { font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 20px; }
+  .n4 { background: #d4f0e0; color: #1a6640; }
+  .n3 { background: #dce8fb; color: #1a4a8a; }
+  .n2 { background: #fef3cd; color: #7a5200; }
+  .n1 { background: #fde8e8; color: #8b2222; }
+
+  .criterio-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); margin-bottom: 1rem; overflow: hidden; }
+  .criterio-card.highlight { border-color: #00878a55; }
+  .criterio-header { display: flex; align-items: center; justify-content: space-between; padding: 0.875rem 1.25rem; border-bottom: 0.5px solid var(--color-border-tertiary); gap: 12px; }
+  .criterio-left { display: flex; align-items: center; gap: 10px; }
+  .criterio-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  .criterio-name { font-size: 14px; font-weight: 500; color: var(--color-text-primary); }
+  .criterio-desc { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+  .criterio-pts { font-size: 13px; font-weight: 500; color: var(--color-text-secondary); white-space: nowrap; }
+
+  .niveles-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .nivel-cell { padding: 0.875rem 1rem; border-right: 0.5px solid var(--color-border-tertiary); }
+  .nivel-cell:last-child { border-right: none; }
+  .nivel-tag { display: inline-block; font-size: 10px; font-weight: 500; padding: 2px 8px; border-radius: 20px; margin-bottom: 6px; }
+  .nivel-pts { font-size: 11px; color: var(--color-text-tertiary); margin-bottom: 6px; }
+  .nivel-desc { font-size: 12px; color: var(--color-text-secondary); line-height: 1.5; }
+
+  .modalidad-tag { display: inline-block; font-size: 10px; padding: 1px 6px; border-radius: 10px; margin-right: 4px; margin-bottom: 4px; font-weight: 500; }
+  .tag-auto { background: #e0f0ff; color: #1a4a8a; }
+  .tag-manual { background: #e8f5e8; color: #1a5c1a; }
+
+  .select-nivel { width: 100%; font-size: 12px; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); padding: 4px 6px; background: var(--color-background-primary); color: var(--color-text-primary); margin-top: 4px; }
+
+  .bonus-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-left: 3px solid #7c5ab8; border-radius: var(--border-radius-lg); margin-bottom: 1rem; overflow: hidden; }
+  .bonus-header { display: flex; align-items: center; justify-content: space-between; padding: 0.875rem 1.25rem; border-bottom: 0.5px solid var(--color-border-tertiary); gap: 12px; }
+  .bonus-pts { font-size: 13px; font-weight: 500; color: #7c5ab8; white-space: nowrap; }
+  .bonus-body { padding: 0.875rem 1.25rem; }
+  .bonus-row { display: flex; align-items: flex-start; gap: 10px; font-size: 12px; color: var(--color-text-secondary); line-height: 1.5; margin-bottom: 8px; }
+  .bonus-row:last-child { margin-bottom: 0; }
+  .bonus-dot { width: 6px; height: 6px; border-radius: 50%; background: #7c5ab8; flex-shrink: 0; margin-top: 5px; }
+
+  .obs-section { margin-top: 1.5rem; background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem; }
+  .obs-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px; }
+  .obs-meta { font-size: 11px; color: var(--color-text-tertiary); margin-bottom: 10px; }
+  .obs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .obs-mini-label { font-size: 11px; color: var(--color-text-secondary); margin-bottom: 4px; }
+  .obs-mini-field { width: 100%; font-size: 12px; font-family: var(--font-sans); color: var(--color-text-primary); background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 6px 10px; }
+  .obs-field { width: 100%; min-height: 60px; resize: vertical; font-size: 13px; font-family: var(--font-sans); color: var(--color-text-primary); background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 8px 12px; }
+  .obs-field::placeholder, .obs-mini-field::placeholder { color: var(--color-text-tertiary); }
+
+  .calc-bar { background: var(--color-background-secondary); border-radius: var(--border-radius-lg); padding: 1.25rem; margin-top: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .calc-label { font-size: 14px; color: var(--color-text-secondary); }
+  .calc-score { font-size: 26px; font-weight: 500; color: var(--color-text-primary); }
+  .calc-max { font-size: 14px; color: var(--color-text-tertiary); }
+  .calc-nota { font-size: 14px; font-weight: 500; padding: 6px 16px; border-radius: var(--border-radius-md); }
+  .nota-ex   { background: #d4f0e0; color: #1a6640; }
+  .nota-bien { background: #dce8fb; color: #1a4a8a; }
+  .nota-suf  { background: #fef3cd; color: #7a5200; }
+  .nota-ins  { background: #fde8e8; color: #8b2222; }
+
+  @media (max-width: 580px) {
+    .niveles-grid { grid-template-columns: 1fr 1fr; }
+    .nivel-cell { border-bottom: 0.5px solid var(--color-border-tertiary); }
+    .modalidad-strip { grid-template-columns: 1fr; }
+    .obs-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<div class="rubrica-wrap">
+
+  <div class="header">
+    <div class="header-top">
+      <span class="badge-comp">3° InterHouse de IT</span>
+      <span class="badge-arduino">Arduino + Servo</span>
+    </div>
+    <div class="title">Desafío: El Dibu Martínez en Arduino — Arquero con servomotor</div>
+    <div class="subtitle">Servo que ataja penales · Modalidad automática (sensor de luz) o manual (botones) · Maqueta provista · Evaluación grupal con demo en vivo</div>
+  </div>
+
+  <div class="modalidad-strip">
+    <div class="modalidad-card">
+      <div class="modalidad-label">Modalidad A</div>
+      <div class="modalidad-title">🤖 Automática</div>
+      <div class="modalidad-desc">El servo reacciona al cambio de estado de un sensor de nivel de luz (LDR). La "pelota" se simula tapando el sensor.</div>
+    </div>
+    <div class="modalidad-card">
+      <div class="modalidad-label">Modalidad B</div>
+      <div class="modalidad-title">🕹️ Manual</div>
+      <div class="modalidad-desc">El servo se controla mediante botones físicos que mueven al arquero hacia un lado u otro del arco.</div>
+    </div>
+  </div>
+
+  <div class="puntaje-total">
+    <div class="pt-card">
+      <div class="pt-label">Puntaje máximo</div>
+      <div class="pt-val">50</div>
+      <div class="pt-sub">puntos base</div>
+    </div>
+    <div class="pt-card">
+      <div class="pt-label">Bonus máximo</div>
+      <div class="pt-val">+5</div>
+      <div class="pt-sub">por implementar ambas</div>
+    </div>
+    <div class="pt-card">
+      <div class="pt-label">Criterios</div>
+      <div class="pt-val">5</div>
+      <div class="pt-sub">dimensiones evaluadas</div>
+    </div>
+    <div class="pt-card">
+      <div class="pt-label">Puntaje obtenido</div>
+      <div class="pt-val" id="score-live">—</div>
+      <div class="pt-sub">se actualiza al elegir</div>
+    </div>
+  </div>
+
+  <div class="alerta-box">
+    <div class="alerta-icon">⚠️</div>
+    <div class="alerta-text"><strong>Requisitos eliminatorios:</strong> el circuito debe incluir un Arduino funcional, al menos un servomotor que se mueva de forma visible y una de las dos modalidades de control implementada. Si el servo no se mueve durante la demo en vivo, el desafío se considera inválido. La maqueta es provista a cada grupo; no se evalúa su construcción. El grupo debe declarar su modalidad antes de la evaluación.</div>
+  </div>
+
+  <div class="nivel-legend">
+    <span class="nivel-legend-label">Niveles:</span>
+    <span class="nivel-pill n4">4 · Excelente</span>
+    <span class="nivel-pill n3">3 · Satisfactorio</span>
+    <span class="nivel-pill n2">2 · En desarrollo</span>
+    <span class="nivel-pill n1">1 · Insuficiente</span>
+  </div>
+
+  <!-- C1 -->
+  <div class="criterio-card">
+    <div class="criterio-header">
+      <div class="criterio-left">
+        <div class="criterio-icon" style="background:#d5f5e3;">⚡</div>
+        <div>
+          <div class="criterio-name">1. Funcionamiento del circuito y el servomotor</div>
+          <div class="criterio-desc">El hardware está correctamente conectado, el Arduino ejecuta el código sin errores y el servomotor se mueve de forma controlada y visible</div>
+        </div>
+      </div>
+      <div class="criterio-pts">/ 15 pts</div>
+    </div>
+    <div class="niveles-grid">
+      <div class="nivel-cell">
+        <span class="nivel-tag n4">Excelente</span>
+        <div class="nivel-pts">13–15 pts</div>
+        <div class="nivel-desc">El circuito funciona sin errores. El servo se mueve con ángulos definidos y claros hacia ambos lados del arco de manera controlada y repetible. El Arduino corre de forma estable sin reinicios ni comportamiento errático.</div>
+        <select class="select-nivel" data-criterio="c1">
+          <option value="">Seleccionar</option>
+          <option value="15">Excelente (15)</option>
+          <option value="10">Satisfactorio (10)</option>
+          <option value="6">En desarrollo (6)</option>
+          <option value="2">Insuficiente (2)</option>
+        </select>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n3">Satisfactorio</span>
+        <div class="nivel-pts">10–12 pts</div>
+        <div class="nivel-desc">El circuito funciona y el servo se mueve. Presenta algún comportamiento irregular menor (vibración, ángulo impreciso, delay notorio) que no impide la demo pero afecta la calidad.</div>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n2">En desarrollo</span>
+        <div class="nivel-pts">6–9 pts</div>
+        <div class="nivel-desc">El servo se mueve pero con problemas: solo en un sentido, con movimientos erráticos o con reinicios frecuentes del Arduino. El circuito funciona parcialmente.</div>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n1">Insuficiente</span>
+        <div class="nivel-pts">1–5 pts</div>
+        <div class="nivel-desc">El servo no se mueve durante la demo o el circuito no enciende correctamente. El Arduino no ejecuta el programa de forma reconocible.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C2 -->
+  <div class="criterio-card">
+    <div class="criterio-header">
+      <div class="criterio-left">
+        <div class="criterio-icon" style="background:#d5e8f5;">🎯</div>
+        <div>
+          <div class="criterio-name">2. Implementación de la modalidad elegida</div>
+          <div class="criterio-desc">Qué tan bien está implementada la modalidad declarada: sensor de luz con umbral calibrado (automática) o lectura de botones con lógica de movimiento (manual)</div>
+        </div>
+      </div>
+      <div class="criterio-pts">/ 15 pts</div>
+    </div>
+    <div class="niveles-grid">
+      <div class="nivel-cell">
+        <span class="nivel-tag n4">Excelente</span>
+        <div class="nivel-pts">13–15 pts</div>
+        <div class="nivel-desc">
+          <span class="modalidad-tag tag-auto">Auto</span> El LDR detecta el cambio de luz con umbral calibrado, el servo reacciona de inmediato y de forma consistente. No hay falsas detecciones.<br><br>
+          <span class="modalidad-tag tag-manual">Manual</span> Los botones responden con precisión, el servo se mueve a posiciones definidas sin rebotes ni lags. La lógica distingue correctamente izquierda / derecha / centro.
+        </div>
+        <select class="select-nivel" data-criterio="c2">
+          <option value="">Seleccionar</option>
+          <option value="15">Excelente (15)</option>
+          <option value="10">Satisfactorio (10)</option>
+          <option value="6">En desarrollo (6)</option>
+          <option value="2">Insuficiente (2)</option>
+        </select>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n3">Satisfactorio</span>
+        <div class="nivel-pts">10–12 pts</div>
+        <div class="nivel-desc">
+          <span class="modalidad-tag tag-auto">Auto</span> El sensor detecta cambios de luz y activa el servo. Puede haber alguna falsa detección o umbral poco ajustado.<br><br>
+          <span class="modalidad-tag tag-manual">Manual</span> Los botones funcionan aunque con algún rebote o delay perceptible. La lógica básica está bien pero podría ser más precisa.
+        </div>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n2">En desarrollo</span>
+        <div class="nivel-pts">6–9 pts</div>
+        <div class="nivel-desc">
+          <span class="modalidad-tag tag-auto">Auto</span> El sensor lee valores pero el umbral no está calibrado: el servo reacciona de forma inconsistente o ante cualquier variación de luz.<br><br>
+          <span class="modalidad-tag tag-manual">Manual</span> Los botones se leen pero hay rebotes severos, el servo no responde siempre o la lógica de movimiento es confusa.
+        </div>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n1">Insuficiente</span>
+        <div class="nivel-pts">1–5 pts</div>
+        <div class="nivel-desc">
+          <span class="modalidad-tag tag-auto">Auto</span> El sensor no detecta cambios de luz de forma funcional o no está conectado al servo.<br><br>
+          <span class="modalidad-tag tag-manual">Manual</span> Los botones no generan ninguna respuesta en el servo o no están implementados en el código.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C3 -->
+  <div class="criterio-card">
+    <div class="criterio-header">
+      <div class="criterio-left">
+        <div class="criterio-icon" style="background:#fce8d5;">💻</div>
+        <div>
+          <div class="criterio-name">3. Calidad del código y lógica de programación</div>
+          <div class="criterio-desc">Estructura, legibilidad y coherencia del sketch de Arduino: uso correcto de la librería Servo, variables con nombres descriptivos, lógica clara y ausencia de código innecesario</div>
+        </div>
+      </div>
+      <div class="criterio-pts">/ 10 pts</div>
+    </div>
+    <div class="niveles-grid">
+      <div class="nivel-cell">
+        <span class="nivel-tag n4">Excelente</span>
+        <div class="nivel-pts">9–10 pts</div>
+        <div class="nivel-desc">El código está bien estructurado: usa correctamente la librería Servo, tiene variables con nombres descriptivos, la lógica es clara y el grupo puede explicar cada parte sin dificultad. No hay código basura ni copy-paste sin entender.</div>
+        <select class="select-nivel" data-criterio="c3">
+          <option value="">Seleccionar</option>
+          <option value="10">Excelente (10)</option>
+          <option value="7">Satisfactorio (7)</option>
+          <option value="4">En desarrollo (4)</option>
+          <option value="1">Insuficiente (1)</option>
+        </select>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n3">Satisfactorio</span>
+        <div class="nivel-pts">7–8 pts</div>
+        <div class="nivel-desc">El código funciona y la lógica es correcta. Hay algunas prácticas mejorables: variables con nombres genéricos, falta de comentarios o secciones que el grupo no sabe explicar del todo.</div>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n2">En desarrollo</span>
+        <div class="nivel-pts">4–6 pts</div>
+        <div class="nivel-desc">El código funciona pero está muy desorganizado o fue copiado sin comprender. El grupo no puede explicar partes clave del sketch cuando el jurado pregunta.</div>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n1">Insuficiente</span>
+        <div class="nivel-pts">1–3 pts</div>
+        <div class="nivel-desc">El código tiene errores graves, no compila o fue tomado completamente de otra fuente sin ninguna comprensión ni adaptación al desafío.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C4 — NUEVO -->
+  <div class="criterio-card highlight">
+    <div class="criterio-header">
+      <div class="criterio-left">
+        <div class="criterio-icon" style="background:#d5f5f0;">🔌</div>
+        <div>
+          <div class="criterio-name">4. Integración y conexión correcta del circuito</div>
+          <div class="criterio-desc">Corrección del armado eléctrico: conexiones sin errores, pines bien asignados en el código, sin cortocircuitos y uso adecuado de resistencias donde corresponde</div>
+        </div>
+      </div>
+      <div class="criterio-pts">/ 5 pts</div>
+    </div>
+    <div class="niveles-grid">
+      <div class="nivel-cell">
+        <span class="nivel-tag n4">Excelente</span>
+        <div class="nivel-pts">5 pts</div>
+        <div class="nivel-desc">Todas las conexiones son correctas y coinciden con los pines declarados en el código. Se usan resistencias donde corresponde (pull-down/pull-up en botones, resistencia para LDR). El circuito está prolijo y es fácilmente interpretable.</div>
+        <select class="select-nivel" data-criterio="c4">
+          <option value="">Seleccionar</option>
+          <option value="5">Excelente (5)</option>
+          <option value="4">Satisfactorio (4)</option>
+          <option value="2">En desarrollo (2)</option>
+          <option value="1">Insuficiente (1)</option>
+        </select>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n3">Satisfactorio</span>
+        <div class="nivel-pts">4 pts</div>
+        <div class="nivel-desc">Las conexiones principales son correctas y el circuito funciona. Algún detalle menor podría mejorarse: cables sueltos, una resistencia faltante no crítica o pines distintos a los del código que compensaron con ajuste.</div>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n2">En desarrollo</span>
+        <div class="nivel-pts">2–3 pts</div>
+        <div class="nivel-desc">El circuito tiene errores de conexión visibles que el grupo debió corregir durante la demo o que generaron comportamientos inesperados. Falta comprensión de por qué se conecta cada componente donde se conecta.</div>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n1">Insuficiente</span>
+        <div class="nivel-pts">1 pt</div>
+        <div class="nivel-desc">El circuito tiene errores graves de conexión, cables mal asignados o ausencia de componentes necesarios. El grupo no puede explicar cómo está conectado ni por qué.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C5 -->
+  <div class="criterio-card">
+    <div class="criterio-header">
+      <div class="criterio-left">
+        <div class="criterio-icon" style="background:#f5e8d5;">🎤</div>
+        <div>
+          <div class="criterio-name">5. Presentación, demo en vivo y defensa técnica</div>
+          <div class="criterio-desc">Cómo se presenta el proyecto: claridad al explicar el circuito y el código, calidad de la demo en vivo y capacidad de responder preguntas técnicas del jurado</div>
+        </div>
+      </div>
+      <div class="criterio-pts">/ 5 pts</div>
+    </div>
+    <div class="niveles-grid">
+      <div class="nivel-cell">
+        <span class="nivel-tag n4">Excelente</span>
+        <div class="nivel-pts">5 pts</div>
+        <div class="nivel-desc">El grupo hace una demo fluida, explica el circuito y el código con seguridad, identifica los componentes por su nombre y responde las preguntas técnicas del jurado con claridad y criterio.</div>
+        <select class="select-nivel" data-criterio="c5">
+          <option value="">Seleccionar</option>
+          <option value="5">Excelente (5)</option>
+          <option value="4">Satisfactorio (4)</option>
+          <option value="2">En desarrollo (2)</option>
+          <option value="1">Insuficiente (1)</option>
+        </select>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n3">Satisfactorio</span>
+        <div class="nivel-pts">4 pts</div>
+        <div class="nivel-desc">La demo funciona y el grupo puede explicar lo principal. Tiene dificultades con alguna pregunta técnica o no domina todos los componentes del circuito.</div>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n2">En desarrollo</span>
+        <div class="nivel-pts">2–3 pts</div>
+        <div class="nivel-desc">La demo presenta problemas o el grupo no puede explicar con claridad cómo funciona el circuito. Las respuestas técnicas son imprecisas o muy superficiales.</div>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n1">Insuficiente</span>
+        <div class="nivel-pts">1 pt</div>
+        <div class="nivel-desc">No hubo demo real o el grupo no pudo explicar ni los componentes básicos del circuito. La defensa técnica fue nula.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BONUS -->
+  <div class="bonus-card">
+    <div class="bonus-header">
+      <div class="criterio-left">
+        <div class="criterio-icon" style="background:#f0e8ff;">⭐</div>
+        <div>
+          <div class="criterio-name">Bonus: implementación de ambas modalidades</div>
+          <div class="criterio-desc">Puntaje adicional para grupos que implementan tanto la modalidad automática como la manual en el mismo proyecto</div>
+        </div>
+      </div>
+      <div class="bonus-pts">+5 pts</div>
+    </div>
+    <div class="bonus-body">
+      <div class="bonus-row"><div class="bonus-dot"></div><div>El proyecto incluye un LDR funcional <strong>y</strong> botones físicos, ambos capaces de mover el servo de forma independiente.</div></div>
+      <div class="bonus-row"><div class="bonus-dot"></div><div>Se puede alternar entre modalidades (mediante un interruptor, un botón de modo o por código) y el grupo lo demuestra en vivo ante el jurado.</div></div>
+      <div class="bonus-row"><div class="bonus-dot"></div><div>El grupo explica la lógica de convivencia de ambas modalidades en el código (condicional de modo, flag de estado, etc.).</div></div>
+    </div>
+  </div>
+
+  <div class="obs-section">
+    <div class="obs-title">Observaciones del jurado</div>
+    <div class="obs-meta">Completar antes de entregar la rúbrica</div>
+    <div class="obs-grid">
+      <div>
+        <div class="obs-mini-label">Modalidad declarada</div>
+        <select class="obs-mini-field" id="modalidad-sel">
+          <option value="">Seleccionar...</option>
+          <option value="no">Automática (sensor de luz)</option>
+          <option value="no">Manual (botones)</option>
+          <option value="si">Ambas (bonus)</option>
+        </select>
+      </div>
+      <div>
+        <div class="obs-mini-label">¿Demo en vivo exitosa?</div>
+        <select class="obs-mini-field">
+          <option value="">Seleccionar...</option>
+          <option>Sí, completa</option>
+          <option>Parcial (servo movió)</option>
+          <option>No funcionó</option>
+        </select>
+      </div>
+    </div>
+    <textarea class="obs-field" placeholder="Componentes observados, comportamiento del servo, errores de conexión detectados, preguntas técnicas realizadas y sugerencias para el grupo..."></textarea>
+  </div>
+
+  <div class="calc-bar">
+    <div>
+      <div class="calc-label">Puntaje total obtenido</div>
+      <div>
+        <span class="calc-score" id="score-display">—</span>
+        <span class="calc-max" id="score-max"> / 50 pts</span>
+      </div>
+    </div>
+    <div id="nota-badge" style="display:none;" class="calc-nota"></div>
+    <div style="font-size:12px; color:var(--color-text-tertiary); text-align:right; line-height:1.6;">
+      45–50 Excelente · 35–44 Muy bueno<br>25–34 Suficiente · &lt;25 Insuficiente
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const scores = { c1: null, c2: null, c3: null, c4: null, c5: null };
+  let bonus = 0;
+
+  document.querySelectorAll('.select-nivel').forEach(sel => {
+    sel.addEventListener('change', () => {
+      scores[sel.dataset.criterio] = sel.value ? parseInt(sel.value) : null;
+      updateScore();
+    });
+  });
+
+  document.getElementById('modalidad-sel').addEventListener('change', function() {
+    bonus = (this.options[this.selectedIndex].value === 'si') ? 5 : 0;
+    updateScore();
+  });
+
+  function updateScore() {
+    const vals = Object.values(scores).filter(v => v !== null);
+    if (!vals.length) {
+      document.getElementById('score-display').textContent = '—';
+      document.getElementById('score-live').textContent = '—';
+      document.getElementById('score-max').textContent = ' / 50 pts';
+      document.getElementById('nota-badge').style.display = 'none';
+      return;
+    }
+    const base = vals.reduce((a, b) => a + b, 0);
+    const total = base + bonus;
+    document.getElementById('score-display').textContent = total;
+    document.getElementById('score-live').textContent = total;
+    document.getElementById('score-max').textContent = ' / ' + (50 + bonus) + ' pts' + (bonus ? ' (incl. bonus)' : '');
+    const badge = document.getElementById('nota-badge');
+    badge.style.display = 'inline-block';
+    if (base >= 45)      { badge.textContent = '⭐ Excelente';   badge.className = 'calc-nota nota-ex'; }
+    else if (base >= 35) { badge.textContent = '✓ Muy bueno';    badge.className = 'calc-nota nota-bien'; }
+    else if (base >= 25) { badge.textContent = '~ Suficiente';   badge.className = 'calc-nota nota-suf'; }
+    else                 { badge.textContent = '✗ Insuficiente'; badge.className = 'calc-nota nota-ins'; }
+  }
+</script>

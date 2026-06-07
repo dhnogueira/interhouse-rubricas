@@ -1,0 +1,405 @@
+
+<style>
+  :root {
+    --color-text-primary: #1e293b;
+    --color-text-secondary: #475569;
+    --color-text-tertiary: #64748b;
+    --color-background-primary: #ffffff;
+    --color-background-secondary: #f8fafc;
+    --color-border-secondary: #cbd5e1;
+    --color-border-tertiary: #e2e8f0;
+    --border-radius-md: 8px;
+    --border-radius-lg: 12px;
+    --font-sans: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-text-primary: #f8fafc;
+      --color-text-secondary: #94a3b8;
+      --color-text-tertiary: #64748b;
+      --color-background-primary: #0f172a;
+      --color-background-secondary: #1e293b;
+      --color-border-secondary: #334155;
+      --color-border-tertiary: #1e293b;
+    }
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-background-primary);
+    color: var(--color-text-primary);
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+
+  .rubrica-wrap { padding: 1.5rem 0; }
+
+  .header { margin-bottom: 2rem; }
+  .header-top { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.75rem; }
+  .badge-comp { background: #1a3a6e; color: #c8d8f5; font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: 20px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .title { font-size: 20px; font-weight: 500; color: var(--color-text-primary); line-height: 1.3; }
+  .subtitle { font-size: 13px; color: var(--color-text-secondary); margin-top: 4px; }
+
+  .puntaje-total { display: flex; gap: 12px; margin-bottom: 2rem; flex-wrap: wrap; }
+  .pt-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 0.75rem 1.25rem; flex: 1; min-width: 120px; }
+  .pt-label { font-size: 11px; color: var(--color-text-tertiary); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+  .pt-val { font-size: 22px; font-weight: 500; color: var(--color-text-primary); }
+  .pt-sub { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+
+  .nivel-legend { display: flex; gap: 8px; margin-bottom: 1.5rem; flex-wrap: wrap; align-items: center; }
+  .nivel-legend-label { font-size: 12px; color: var(--color-text-secondary); margin-right: 4px; }
+  .nivel-pill { font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 20px; }
+  .n4 { background: #d4f0e0; color: #1a6640; }
+  .n3 { background: #dce8fb; color: #1a4a8a; }
+  .n2 { background: #fef3cd; color: #7a5200; }
+  .n1 { background: #fde8e8; color: #8b2222; }
+
+  .criterio-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); margin-bottom: 1rem; overflow: hidden; }
+  .criterio-header { display: flex; align-items: center; justify-content: space-between; padding: 0.875rem 1.25rem; border-bottom: 0.5px solid var(--color-border-tertiary); gap: 12px; }
+  .criterio-left { display: flex; align-items: center; gap: 10px; }
+  .criterio-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  .criterio-name { font-size: 14px; font-weight: 500; color: var(--color-text-primary); }
+  .criterio-desc { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+  .criterio-pts { font-size: 13px; font-weight: 500; color: var(--color-text-secondary); white-space: nowrap; }
+
+  .niveles-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .nivel-cell { padding: 0.875rem 1rem; border-right: 0.5px solid var(--color-border-tertiary); }
+  .nivel-cell:last-child { border-right: none; }
+  .nivel-tag { display: inline-block; font-size: 10px; font-weight: 500; padding: 2px 8px; border-radius: 20px; margin-bottom: 6px; }
+  .nivel-pts { font-size: 11px; color: var(--color-text-tertiary); margin-bottom: 6px; }
+  .nivel-desc { font-size: 12px; color: var(--color-text-secondary); line-height: 1.5; }
+
+  .obs-section { margin-top: 1.5rem; background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem; }
+  .obs-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 8px; }
+  .obs-field { width: 100%; min-height: 72px; resize: vertical; font-size: 13px; font-family: var(--font-sans); color: var(--color-text-primary); background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 8px 12px; }
+  .obs-field::placeholder { color: var(--color-text-tertiary); }
+
+  .calc-bar { background: var(--color-background-secondary); border-radius: var(--border-radius-lg); padding: 1.25rem; margin-top: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .calc-label { font-size: 14px; color: var(--color-text-secondary); }
+  .calc-score { font-size: 26px; font-weight: 500; color: var(--color-text-primary); }
+  .calc-max { font-size: 14px; color: var(--color-text-tertiary); }
+  .calc-nota { font-size: 14px; font-weight: 500; padding: 6px 16px; border-radius: var(--border-radius-md); }
+  .nota-ex { background: #d4f0e0; color: #1a6640; }
+  .nota-bien { background: #dce8fb; color: #1a4a8a; }
+  .nota-suf { background: #fef3cd; color: #7a5200; }
+  .nota-ins { background: #fde8e8; color: #8b2222; }
+
+  .select-nivel { width: 100%; font-size: 12px; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); padding: 4px 6px; background: var(--color-background-primary); color: var(--color-text-primary); margin-top: 4px; }
+
+  @media (max-width: 580px) {
+    .niveles-grid { grid-template-columns: 1fr 1fr; }
+    .nivel-cell { border-bottom: 0.5px solid var(--color-border-tertiary); }
+  }
+</style>
+
+<h2 class="sr-only">Rúbrica: Diseño de camiseta del House — 3° InterHouse de IT</h2>
+
+<div class="rubrica-wrap">
+
+  <div class="header">
+    <div class="header-top">
+      <span class="badge-comp">3° InterHouse de IT</span>
+    </div>
+    <div class="title">Desafío: Diseño de camiseta del House para el Mundial</div>
+    <div class="subtitle">Calificación por House · Evaluación grupal con defensa ante jurado</div>
+  </div>
+
+  <div class="puntaje-total">
+    <div class="pt-card">
+      <div class="pt-label">Puntaje máximo</div>
+      <div class="pt-val">50</div>
+      <div class="pt-sub">puntos en total</div>
+    </div>
+    <div class="pt-card">
+      <div class="pt-label">Criterios</div>
+      <div class="pt-val">5</div>
+      <div class="pt-sub">dimensiones evaluadas</div>
+    </div>
+    <div class="pt-card">
+      <div class="pt-label">Niveles</div>
+      <div class="pt-val">4</div>
+      <div class="pt-sub">por criterio</div>
+    </div>
+    <div class="pt-card">
+      <div class="pt-label">Puntaje obtenido</div>
+      <div class="pt-val" id="score-live">—</div>
+      <div class="pt-sub">se actualiza al elegir</div>
+    </div>
+  </div>
+
+  <div class="nivel-legend">
+    <span class="nivel-legend-label">Niveles:</span>
+    <span class="nivel-pill n4">4 · Excelente</span>
+    <span class="nivel-pill n3">3 · Satisfactorio</span>
+    <span class="nivel-pill n2">2 · En desarrollo</span>
+    <span class="nivel-pill n1">1 · Insuficiente</span>
+  </div>
+
+  <!-- C1 -->
+  <div class="criterio-card">
+    <div class="criterio-header">
+      <div class="criterio-left">
+        <div class="criterio-icon" style="background:#fce8d5;">👕</div>
+        <div>
+          <div class="criterio-name">1. Calidad visual y coherencia del diseño</div>
+          <div class="criterio-desc">Composición general, uso del color, tipografía, equilibrio visual y acabado profesional del diseño presentado</div>
+        </div>
+      </div>
+      <div class="criterio-pts">/ 10 pts</div>
+    </div>
+    <div class="niveles-grid">
+      <div class="nivel-cell">
+        <span class="nivel-tag n4">Excelente</span>
+        <div class="nivel-pts">9–10 pts</div>
+        <div class="nivel-desc">El diseño es visualmente equilibrado, atractivo y profesional. Los colores, tipografías y elementos gráficos funcionan en conjunto de forma armónica.</div>
+        <select class="select-nivel" data-criterio="c1">
+          <option value="">Seleccionar</option>
+          <option value="10">Excelente (10)</option>
+          <option value="7">Satisfactorio (7)</option>
+          <option value="4">En desarrollo (4)</option>
+          <option value="1">Insuficiente (1)</option>
+        </select>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n3">Satisfactorio</span>
+        <div class="nivel-pts">7–8 pts</div>
+        <div class="nivel-desc">El diseño es agradable y legible. Algunos elementos podrían estar mejor integrados o la paleta podría ser más consistente.</div>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n2">En desarrollo</span>
+        <div class="nivel-pts">4–6 pts</div>
+        <div class="nivel-desc">El diseño presenta problemas de composición: colores que chocan, elementos desproporcionados o tipografías que dificultan la lectura.</div>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n1">Insuficiente</span>
+        <div class="nivel-pts">1–3 pts</div>
+        <div class="nivel-desc">El diseño es visualmente confuso o muy descuidado. No hay criterio estético reconocible ni coherencia entre sus partes.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C2 -->
+  <div class="criterio-card">
+    <div class="criterio-header">
+      <div class="criterio-left">
+        <div class="criterio-icon" style="background:#d5e8f5;">🇦🇷</div>
+        <div>
+          <div class="criterio-name">2. Vínculo con la Selección Argentina y el Mundial</div>
+          <div class="criterio-desc">Qué tan claramente el diseño expresa aliento y conexión con la Selección y el contexto mundialista</div>
+        </div>
+      </div>
+      <div class="criterio-pts">/ 10 pts</div>
+    </div>
+    <div class="niveles-grid">
+      <div class="nivel-cell">
+        <span class="nivel-tag n4">Excelente</span>
+        <div class="nivel-pts">9–10 pts</div>
+        <div class="nivel-desc">El diseño transmite con fuerza el espíritu mundialista y el apoyo a la Selección. Los elementos utilizados (colores, símbolos, frases) son reconocibles e impactantes.</div>
+        <select class="select-nivel" data-criterio="c2">
+          <option value="">Seleccionar</option>
+          <option value="10">Excelente (10)</option>
+          <option value="7">Satisfactorio (7)</option>
+          <option value="4">En desarrollo (4)</option>
+          <option value="1">Insuficiente (1)</option>
+        </select>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n3">Satisfactorio</span>
+        <div class="nivel-pts">7–8 pts</div>
+        <div class="nivel-desc">El vínculo con la Selección y el Mundial es claro pero los recursos visuales usados son convencionales o poco originales.</div>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n2">En desarrollo</span>
+        <div class="nivel-pts">4–6 pts</div>
+        <div class="nivel-desc">La referencia al Mundial o a la Selección existe pero es débil, secundaria o difícil de identificar a primera vista.</div>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n1">Insuficiente</span>
+        <div class="nivel-pts">1–3 pts</div>
+        <div class="nivel-desc">No se percibe ninguna conexión evidente con la Selección Argentina ni con el contexto del Mundial.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C3 -->
+  <div class="criterio-card">
+    <div class="criterio-header">
+      <div class="criterio-left">
+        <div class="criterio-icon" style="background:#e8d5f5;">🏅</div>
+        <div>
+          <div class="criterio-name">3. Identidad e integración del House</div>
+          <div class="criterio-desc">Qué tan bien se refleja la esencia, valores y características visuales propias del House en el diseño de la camiseta</div>
+        </div>
+      </div>
+      <div class="criterio-pts">/ 15 pts</div>
+    </div>
+    <div class="niveles-grid">
+      <div class="nivel-cell">
+        <span class="nivel-tag n4">Excelente</span>
+        <div class="nivel-pts">13–15 pts</div>
+        <div class="nivel-desc">La identidad del House está profundamente integrada: sus colores, símbolos, valores o lema aparecen de manera creativa y orgánica, haciendo que la camiseta sea inconfundiblemente de ese House.</div>
+        <select class="select-nivel" data-criterio="c3">
+          <option value="">Seleccionar</option>
+          <option value="15">Excelente (15)</option>
+          <option value="10">Satisfactorio (10)</option>
+          <option value="6">En desarrollo (6)</option>
+          <option value="2">Insuficiente (2)</option>
+        </select>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n3">Satisfactorio</span>
+        <div class="nivel-pts">10–12 pts</div>
+        <div class="nivel-desc">Se identifica el House con claridad. Las referencias son correctas aunque podrían estar integradas de forma más creativa o profunda.</div>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n2">En desarrollo</span>
+        <div class="nivel-pts">6–9 pts</div>
+        <div class="nivel-desc">El House está presente solo de forma superficial (ej.: un color o el nombre). No se perciben sus valores, símbolos o características más allá de lo evidente.</div>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n1">Insuficiente</span>
+        <div class="nivel-pts">1–5 pts</div>
+        <div class="nivel-desc">No se reconoce la identidad del House en el diseño o la referencia es tan vaga que pasa completamente desapercibida.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C4 -->
+  <div class="criterio-card">
+    <div class="criterio-header">
+      <div class="criterio-left">
+        <div class="criterio-icon" style="background:#d5f5e3;">⚙️</div>
+        <div>
+          <div class="criterio-name">4. Originalidad y uso reflexivo de las herramientas digitales</div>
+          <div class="criterio-desc">Creatividad del concepto, decisiones de diseño conscientes y evidencia de un proceso iterativo con herramientas digitales o de IA</div>
+        </div>
+      </div>
+      <div class="criterio-pts">/ 10 pts</div>
+    </div>
+    <div class="niveles-grid">
+      <div class="nivel-cell">
+        <span class="nivel-tag n4">Excelente</span>
+        <div class="nivel-pts">9–10 pts</div>
+        <div class="nivel-desc">El diseño es original e inesperado. Se evidencia un proceso creativo real: exploración de variantes, decisiones argumentadas y uso inteligente de las herramientas disponibles.</div>
+        <select class="select-nivel" data-criterio="c4">
+          <option value="">Seleccionar</option>
+          <option value="10">Excelente (10)</option>
+          <option value="7">Satisfactorio (7)</option>
+          <option value="4">En desarrollo (4)</option>
+          <option value="1">Insuficiente (1)</option>
+        </select>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n3">Satisfactorio</span>
+        <div class="nivel-pts">7–8 pts</div>
+        <div class="nivel-desc">Hay decisiones creativas visibles y el concepto tiene algo propio. El proceso pudo ser más iterativo o la originalidad podría profundizarse.</div>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n2">En desarrollo</span>
+        <div class="nivel-pts">4–6 pts</div>
+        <div class="nivel-desc">El diseño replica elementos genéricos sin un concepto propio claro. El uso de las herramientas fue básico, tomando el primer resultado sin explorar alternativas.</div>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n1">Insuficiente</span>
+        <div class="nivel-pts">1–3 pts</div>
+        <div class="nivel-desc">No hay originalidad perceptible ni proceso creativo propio. El resultado parece generado sin criterio o copiado sin adaptación.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C5 -->
+  <div class="criterio-card">
+    <div class="criterio-header">
+      <div class="criterio-left">
+        <div class="criterio-icon" style="background:#f5e8d5;">🎤</div>
+        <div>
+          <div class="criterio-name">5. Presentación e impacto ante el jurado</div>
+          <div class="criterio-desc">Cómo se presenta el diseño: claridad conceptual, capacidad de defensa oral y poder de convicción</div>
+        </div>
+      </div>
+      <div class="criterio-pts">/ 5 pts</div>
+    </div>
+    <div class="niveles-grid">
+      <div class="nivel-cell">
+        <span class="nivel-tag n4">Excelente</span>
+        <div class="nivel-pts">5 pts</div>
+        <div class="nivel-desc">El grupo explica con seguridad las decisiones de diseño, defiende cada elección visual y logra que el jurado comprenda y valore la propuesta con entusiasmo.</div>
+        <select class="select-nivel" data-criterio="c5">
+          <option value="">Seleccionar</option>
+          <option value="5">Excelente (5)</option>
+          <option value="4">Satisfactorio (4)</option>
+          <option value="2">En desarrollo (2)</option>
+          <option value="1">Insuficiente (1)</option>
+        </select>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n3">Satisfactorio</span>
+        <div class="nivel-pts">4 pts</div>
+        <div class="nivel-desc">La presentación es ordenada y comprensible. El grupo puede explicar lo que hizo pero con poca profundidad o sin destacar el concepto central.</div>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n2">En desarrollo</span>
+        <div class="nivel-pts">2–3 pts</div>
+        <div class="nivel-desc">La presentación es incompleta o confusa. El grupo tiene dificultades para articular las decisiones de diseño tomadas.</div>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n1">Insuficiente</span>
+        <div class="nivel-pts">1 pt</div>
+        <div class="nivel-desc">No hubo presentación real o fue incomprensible. No se pudo defender ni explicar el diseño.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="obs-section">
+    <div class="obs-title">Observaciones del jurado</div>
+    <textarea class="obs-field" placeholder="Anotá aquí comentarios sobre el diseño, puntos destacados o sugerencias para el grupo evaluado..."></textarea>
+  </div>
+
+  <div class="calc-bar">
+    <div>
+      <div class="calc-label">Puntaje total obtenido</div>
+      <div>
+        <span class="calc-score" id="score-display">—</span>
+        <span class="calc-max"> / 50 pts</span>
+      </div>
+    </div>
+    <div id="nota-badge" style="display:none;" class="calc-nota"></div>
+    <div style="font-size:12px; color:var(--color-text-tertiary); text-align:right; line-height:1.6;">
+      45–50 Excelente · 35–44 Muy bueno<br>25–34 Suficiente · &lt;25 Insuficiente
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const scores = { c1: null, c2: null, c3: null, c4: null, c5: null };
+
+  document.querySelectorAll('.select-nivel').forEach(sel => {
+    sel.addEventListener('change', () => {
+      scores[sel.dataset.criterio] = sel.value ? parseInt(sel.value) : null;
+      updateScore();
+    });
+  });
+
+  function updateScore() {
+    const vals = Object.values(scores).filter(v => v !== null);
+    if (!vals.length) {
+      document.getElementById('score-display').textContent = '—';
+      document.getElementById('score-live').textContent = '—';
+      document.getElementById('nota-badge').style.display = 'none';
+      return;
+    }
+    const total = vals.reduce((a, b) => a + b, 0);
+    document.getElementById('score-display').textContent = total;
+    document.getElementById('score-live').textContent = total;
+    const badge = document.getElementById('nota-badge');
+    badge.style.display = 'inline-block';
+    if (total >= 45) { badge.textContent = '⭐ Excelente'; badge.className = 'calc-nota nota-ex'; }
+    else if (total >= 35) { badge.textContent = '✓ Muy bueno'; badge.className = 'calc-nota nota-bien'; }
+    else if (total >= 25) { badge.textContent = '~ Suficiente'; badge.className = 'calc-nota nota-suf'; }
+    else { badge.textContent = '✗ Insuficiente'; badge.className = 'calc-nota nota-ins'; }
+  }
+</script>

@@ -1,0 +1,426 @@
+
+<style>
+  :root {
+    --color-text-primary: #1e293b;
+    --color-text-secondary: #475569;
+    --color-text-tertiary: #64748b;
+    --color-background-primary: #ffffff;
+    --color-background-secondary: #f8fafc;
+    --color-border-secondary: #cbd5e1;
+    --color-border-tertiary: #e2e8f0;
+    --border-radius-md: 8px;
+    --border-radius-lg: 12px;
+    --font-sans: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-text-primary: #f8fafc;
+      --color-text-secondary: #94a3b8;
+      --color-text-tertiary: #64748b;
+      --color-background-primary: #0f172a;
+      --color-background-secondary: #1e293b;
+      --color-border-secondary: #334155;
+      --color-border-tertiary: #1e293b;
+    }
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-background-primary);
+    color: var(--color-text-primary);
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+
+  .rubrica-wrap { padding: 1.5rem 0; }
+
+  .header { margin-bottom: 2rem; }
+  .header-top { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
+  .badge-comp { background: #1a3a6e; color: #c8d8f5; font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: 20px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .badge-grupo { background: #2d6e2d; color: #c5f0c5; font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: 20px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .title { font-size: 20px; font-weight: 500; color: var(--color-text-primary); line-height: 1.3; }
+  .subtitle { font-size: 13px; color: var(--color-text-secondary); margin-top: 4px; }
+
+  .rivales-strip { display: flex; gap: 8px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .rival-chip { display: flex; align-items: center; gap: 6px; background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 6px 12px; font-size: 12px; color: var(--color-text-secondary); }
+  .rival-chip strong { font-weight: 500; color: var(--color-text-primary); }
+  .rival-chip .flag { font-size: 16px; }
+
+  .puntaje-total { display: flex; gap: 12px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .pt-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 0.75rem 1.25rem; flex: 1; min-width: 110px; }
+  .pt-label { font-size: 11px; color: var(--color-text-tertiary); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+  .pt-val { font-size: 22px; font-weight: 500; color: var(--color-text-primary); }
+  .pt-sub { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+
+  .alerta-box { background: #fff8e1; border: 0.5px solid #f0c040; border-radius: var(--border-radius-md); padding: 0.75rem 1rem; margin-bottom: 1.5rem; display: flex; gap: 10px; align-items: flex-start; }
+  .alerta-icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+  .alerta-text { font-size: 12px; color: #5a4000; line-height: 1.6; }
+  .alerta-text strong { font-weight: 500; }
+
+  .nivel-legend { display: flex; gap: 8px; margin-bottom: 1.5rem; flex-wrap: wrap; align-items: center; }
+  .nivel-legend-label { font-size: 12px; color: var(--color-text-secondary); margin-right: 4px; }
+  .nivel-pill { font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 20px; }
+  .n4 { background: #d4f0e0; color: #1a6640; }
+  .n3 { background: #dce8fb; color: #1a4a8a; }
+  .n2 { background: #fef3cd; color: #7a5200; }
+  .n1 { background: #fde8e8; color: #8b2222; }
+
+  .criterio-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); margin-bottom: 1rem; overflow: hidden; }
+  .criterio-header { display: flex; align-items: center; justify-content: space-between; padding: 0.875rem 1.25rem; border-bottom: 0.5px solid var(--color-border-tertiary); gap: 12px; }
+  .criterio-left { display: flex; align-items: center; gap: 10px; }
+  .criterio-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  .criterio-name { font-size: 14px; font-weight: 500; color: var(--color-text-primary); }
+  .criterio-desc { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+  .criterio-pts { font-size: 13px; font-weight: 500; color: var(--color-text-secondary); white-space: nowrap; }
+
+  .niveles-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .nivel-cell { padding: 0.875rem 1rem; border-right: 0.5px solid var(--color-border-tertiary); }
+  .nivel-cell:last-child { border-right: none; }
+  .nivel-tag { display: inline-block; font-size: 10px; font-weight: 500; padding: 2px 8px; border-radius: 20px; margin-bottom: 6px; }
+  .nivel-pts { font-size: 11px; color: var(--color-text-tertiary); margin-bottom: 6px; }
+  .nivel-desc { font-size: 12px; color: var(--color-text-secondary); line-height: 1.5; }
+
+  .select-nivel { width: 100%; font-size: 12px; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); padding: 4px 6px; background: var(--color-background-primary); color: var(--color-text-primary); margin-top: 4px; }
+
+  .obs-section { margin-top: 1.5rem; background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem; }
+  .obs-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 8px; }
+  .obs-field { width: 100%; min-height: 72px; resize: vertical; font-size: 13px; font-family: var(--font-sans); color: var(--color-text-primary); background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 8px 12px; }
+  .obs-field::placeholder { color: var(--color-text-tertiary); }
+
+  .calc-bar { background: var(--color-background-secondary); border-radius: var(--border-radius-lg); padding: 1.25rem; margin-top: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .calc-label { font-size: 14px; color: var(--color-text-secondary); }
+  .calc-score { font-size: 26px; font-weight: 500; color: var(--color-text-primary); }
+  .calc-max { font-size: 14px; color: var(--color-text-tertiary); }
+  .calc-nota { font-size: 14px; font-weight: 500; padding: 6px 16px; border-radius: var(--border-radius-md); }
+  .nota-ex  { background: #d4f0e0; color: #1a6640; }
+  .nota-bien { background: #dce8fb; color: #1a4a8a; }
+  .nota-suf  { background: #fef3cd; color: #7a5200; }
+  .nota-ins  { background: #fde8e8; color: #8b2222; }
+
+  @media (max-width: 580px) {
+    .niveles-grid { grid-template-columns: 1fr 1fr; }
+    .nivel-cell { border-bottom: 0.5px solid var(--color-border-tertiary); }
+  }
+</style>
+
+<h2 class="sr-only">Rúbrica: Videojuego de fútbol con IA agéntica — 3° InterHouse de IT</h2>
+
+<div class="rubrica-wrap">
+
+  <div class="header">
+    <div class="header-top">
+      <span class="badge-comp">3° InterHouse de IT</span>
+      <span class="badge-grupo">Argentina · Grupo J · Mundial 2026</span>
+    </div>
+    <div class="title">Desafío: Videojuego de fútbol con IA agéntica — Vista cenital 6 vs 6</div>
+    <div class="subtitle">Duración máxima del partido: 3 minutos · Argentina vs. rival del Grupo J · Creado con IA agéntica</div>
+  </div>
+
+  <div class="rivales-strip">
+    <div class="rival-chip"><span class="flag">🇩🇿</span> <strong>Argelia</strong> · 16 jun, Kansas City</div>
+    <div class="rival-chip"><span class="flag">🇦🇹</span> <strong>Austria</strong> · 22 jun, Dallas</div>
+    <div class="rival-chip"><span class="flag">🇯🇴</span> <strong>Jordania</strong> · 27 jun, Dallas</div>
+  </div>
+
+  <div class="puntaje-total">
+    <div class="pt-card">
+      <div class="pt-label">Puntaje máximo</div>
+      <div class="pt-val">50</div>
+      <div class="pt-sub">puntos en total</div>
+    </div>
+    <div class="pt-card">
+      <div class="pt-label">Criterios</div>
+      <div class="pt-val">5</div>
+      <div class="pt-sub">dimensiones evaluadas</div>
+    </div>
+    <div class="pt-card">
+      <div class="pt-label">Niveles</div>
+      <div class="pt-val">4</div>
+      <div class="pt-sub">por criterio</div>
+    </div>
+    <div class="pt-card">
+      <div class="pt-label">Puntaje obtenido</div>
+      <div class="pt-val" id="score-live">—</div>
+      <div class="pt-sub">se actualiza al elegir</div>
+    </div>
+  </div>
+
+  <div class="alerta-box">
+    <div class="alerta-icon">⚠️</div>
+    <div class="alerta-text"><strong>Requisitos eliminatorios:</strong> el videojuego debe ser jugable en tiempo real por al menos un participante, presentar vista cenital, equipos de 6 jugadores por lado y una duración de partido de como máximo 3 minutos. Si alguno de estos requisitos no se cumple, el desafío se considera inválido independientemente del puntaje obtenido. El rival debe ser Argelia, Austria o Jordania (rivales reales del Grupo J del Mundial 2026).</div>
+  </div>
+
+  <div class="nivel-legend">
+    <span class="nivel-legend-label">Niveles:</span>
+    <span class="nivel-pill n4">4 · Excelente</span>
+    <span class="nivel-pill n3">3 · Satisfactorio</span>
+    <span class="nivel-pill n2">2 · En desarrollo</span>
+    <span class="nivel-pill n1">1 · Insuficiente</span>
+  </div>
+
+  <!-- C1 -->
+  <div class="criterio-card">
+    <div class="criterio-header">
+      <div class="criterio-left">
+        <div class="criterio-icon" style="background:#d5e8f5;">🎮</div>
+        <div>
+          <div class="criterio-name">1. Jugabilidad y funcionamiento técnico</div>
+          <div class="criterio-desc">El juego corre sin errores críticos, es controlable, responde correctamente a las acciones del jugador y cumple los requisitos técnicos de la consigna</div>
+        </div>
+      </div>
+      <div class="criterio-pts">/ 15 pts</div>
+    </div>
+    <div class="niveles-grid">
+      <div class="nivel-cell">
+        <span class="nivel-tag n4">Excelente</span>
+        <div class="nivel-pts">13–15 pts</div>
+        <div class="nivel-desc">El juego corre sin errores, responde fluidamente a los controles, la pelota y los jugadores se mueven con lógica coherente. La vista cenital es correcta, son 6 vs 6 y el partido termina en ≤3 minutos. Experiencia completa y disfrutable.</div>
+        <select class="select-nivel" data-criterio="c1">
+          <option value="">Seleccionar</option>
+          <option value="15">Excelente (15)</option>
+          <option value="10">Satisfactorio (10)</option>
+          <option value="6">En desarrollo (6)</option>
+          <option value="2">Insuficiente (2)</option>
+        </select>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n3">Satisfactorio</span>
+        <div class="nivel-pts">10–12 pts</div>
+        <div class="nivel-desc">El juego es jugable y cumple los requisitos mínimos. Presenta bugs menores o movimientos algo torpes que no impiden la experiencia pero sí la afectan.</div>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n2">En desarrollo</span>
+        <div class="nivel-pts">6–9 pts</div>
+        <div class="nivel-desc">El juego arranca pero tiene bugs importantes: jugadores que se superponen, pelota que desaparece, controles poco responsivos o algún requisito técnico no cumplido (ej.: menos de 6 jugadores).</div>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n1">Insuficiente</span>
+        <div class="nivel-pts">1–5 pts</div>
+        <div class="nivel-desc">El juego no corre correctamente o directamente no es jugable. Hay errores que impiden completar un partido o la experiencia es incomprensible para el jugador.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C2 -->
+  <div class="criterio-card">
+    <div class="criterio-header">
+      <div class="criterio-left">
+        <div class="criterio-icon" style="background:#d5f5e3;">⚽</div>
+        <div>
+          <div class="criterio-name">2. Mecánicas de juego y lógica futbolística</div>
+          <div class="criterio-desc">Presencia de reglas básicas del fútbol: detección de goles, fuera de cancha, comportamiento del rival (IA del oponente) y coherencia con la dinámica de un partido real</div>
+        </div>
+      </div>
+      <div class="criterio-pts">/ 10 pts</div>
+    </div>
+    <div class="niveles-grid">
+      <div class="nivel-cell">
+        <span class="nivel-tag n4">Excelente</span>
+        <div class="nivel-pts">9–10 pts</div>
+        <div class="nivel-desc">Detecta goles y los marca en el marcador, tiene límites de cancha funcionales, el equipo rival muestra comportamiento autónomo inteligente (presiona, defiende, ataca) y el partido tiene inicio, desarrollo y fin claros.</div>
+        <select class="select-nivel" data-criterio="c2">
+          <option value="">Seleccionar</option>
+          <option value="10">Excelente (10)</option>
+          <option value="7">Satisfactorio (7)</option>
+          <option value="4">En desarrollo (4)</option>
+          <option value="1">Insuficiente (1)</option>
+        </select>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n3">Satisfactorio</span>
+        <div class="nivel-pts">7–8 pts</div>
+        <div class="nivel-desc">Las mecánicas básicas funcionan (goles, marcador, fin de partido). El rival se mueve pero con IA simple o predecible. Faltan algunas reglas menores.</div>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n2">En desarrollo</span>
+        <div class="nivel-pts">4–6 pts</div>
+        <div class="nivel-desc">Solo algunas mecánicas funcionan: el marcador existe pero no siempre suma, el rival no se mueve con lógica o los límites de cancha no están implementados correctamente.</div>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n1">Insuficiente</span>
+        <div class="nivel-pts">1–3 pts</div>
+        <div class="nivel-desc">No hay mecánicas futbolísticas reconocibles: no se detectan goles, no hay marcador, no hay rival funcional o el juego no tiene condición de fin de partido.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C3 -->
+  <div class="criterio-card">
+    <div class="criterio-header">
+      <div class="criterio-left">
+        <div class="criterio-icon" style="background:#fce8d5;">🎨</div>
+        <div>
+          <div class="criterio-name">3. Identidad visual e integración temática</div>
+          <div class="criterio-desc">Representación visual de Argentina y su rival mundialista, presencia de elementos del House y coherencia estética general del videojuego</div>
+        </div>
+      </div>
+      <div class="criterio-pts">/ 10 pts</div>
+    </div>
+    <div class="niveles-grid">
+      <div class="nivel-cell">
+        <span class="nivel-tag n4">Excelente</span>
+        <div class="nivel-pts">9–10 pts</div>
+        <div class="nivel-desc">Los equipos tienen colores identificables (celeste y blanco vs. colores del rival), hay elementos visuales del House integrados (nombre, colores, símbolo), el campo de juego es reconocible y la estética es coherente y cuidada.</div>
+        <select class="select-nivel" data-criterio="c3">
+          <option value="">Seleccionar</option>
+          <option value="10">Excelente (10)</option>
+          <option value="7">Satisfactorio (7)</option>
+          <option value="4">En desarrollo (4)</option>
+          <option value="1">Insuficiente (1)</option>
+        </select>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n3">Satisfactorio</span>
+        <div class="nivel-pts">7–8 pts</div>
+        <div class="nivel-desc">Los equipos se distinguen visualmente y el rival es identificable. La presencia del House es mínima pero existe. La estética es funcional aunque sin mucho detalle.</div>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n2">En desarrollo</span>
+        <div class="nivel-pts">4–6 pts</div>
+        <div class="nivel-desc">Los equipos se diferencian con colores básicos pero no hay elementos del House ni del rival mundialista. La estética es muy genérica o descuidada.</div>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n1">Insuficiente</span>
+        <div class="nivel-pts">1–3 pts</div>
+        <div class="nivel-desc">No hay identidad visual reconocible: los equipos no se distinguen, no aparecen Argentina ni su rival real y no hay ningún elemento del House.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C4 -->
+  <div class="criterio-card">
+    <div class="criterio-header">
+      <div class="criterio-left">
+        <div class="criterio-icon" style="background:#e8d5f5;">🤖</div>
+        <div>
+          <div class="criterio-name">4. Uso reflexivo de la IA agéntica y proceso de desarrollo</div>
+          <div class="criterio-desc">Evidencia de un proceso de desarrollo con IA agéntica: prompting estratégico, iteración, resolución de problemas y comprensión de lo que se generó</div>
+        </div>
+      </div>
+      <div class="criterio-pts">/ 10 pts</div>
+    </div>
+    <div class="niveles-grid">
+      <div class="nivel-cell">
+        <span class="nivel-tag n4">Excelente</span>
+        <div class="nivel-pts">9–10 pts</div>
+        <div class="nivel-desc">El grupo demuestra un proceso iterativo claro con la IA agéntica: prompts progresivos y bien construidos, correcciones intencionales, capacidad de explicar qué hizo la IA y qué decidieron ellos. El resultado refleja dirección creativa humana real.</div>
+        <select class="select-nivel" data-criterio="c4">
+          <option value="">Seleccionar</option>
+          <option value="10">Excelente (10)</option>
+          <option value="7">Satisfactorio (7)</option>
+          <option value="4">En desarrollo (4)</option>
+          <option value="1">Insuficiente (1)</option>
+        </select>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n3">Satisfactorio</span>
+        <div class="nivel-pts">7–8 pts</div>
+        <div class="nivel-desc">El proceso con IA agéntica es correcto y hay decisiones visibles. El grupo puede explicar los pasos principales pero sin profundidad en la reflexión sobre qué eligieron cambiar o por qué.</div>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n2">En desarrollo</span>
+        <div class="nivel-pts">4–6 pts</div>
+        <div class="nivel-desc">El grupo usó la IA agéntica pero de forma pasiva: aceptó el primer resultado sin iterar. No puede explicar decisiones técnicas ni justificar los elementos del juego generado.</div>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n1">Insuficiente</span>
+        <div class="nivel-pts">1–3 pts</div>
+        <div class="nivel-desc">No se evidencia uso reflexivo de IA agéntica. El grupo no puede explicar cómo se generó el juego ni qué rol tuvo la IA en el proceso.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C5 -->
+  <div class="criterio-card">
+    <div class="criterio-header">
+      <div class="criterio-left">
+        <div class="criterio-icon" style="background:#f5e8d5;">🎤</div>
+        <div>
+          <div class="criterio-name">5. Presentación, demo en vivo e impacto ante el jurado</div>
+          <div class="criterio-desc">Calidad de la demo jugada en tiempo real, capacidad de defensa oral del proceso y poder de convicción del grupo</div>
+        </div>
+      </div>
+      <div class="criterio-pts">/ 5 pts</div>
+    </div>
+    <div class="niveles-grid">
+      <div class="nivel-cell">
+        <span class="nivel-tag n4">Excelente</span>
+        <div class="nivel-pts">5 pts</div>
+        <div class="nivel-desc">El grupo hace una demo fluida del juego ante el jurado, explica con seguridad el proceso de desarrollo con IA agéntica, destaca las decisiones creativas tomadas y genera impacto real en quien observa.</div>
+        <select class="select-nivel" data-criterio="c5">
+          <option value="">Seleccionar</option>
+          <option value="5">Excelente (5)</option>
+          <option value="4">Satisfactorio (4)</option>
+          <option value="2">En desarrollo (2)</option>
+          <option value="1">Insuficiente (1)</option>
+        </select>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n3">Satisfactorio</span>
+        <div class="nivel-pts">4 pts</div>
+        <div class="nivel-desc">La demo funciona y el grupo puede explicar lo principal. Le falta fluidez en la exposición o profundidad al justificar las decisiones de desarrollo.</div>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n2">En desarrollo</span>
+        <div class="nivel-pts">2–3 pts</div>
+        <div class="nivel-desc">La demo tiene problemas técnicos o el grupo no logra explicar el proceso con claridad. La presentación no refleja el trabajo realizado.</div>
+      </div>
+      <div class="nivel-cell">
+        <span class="nivel-tag n1">Insuficiente</span>
+        <div class="nivel-pts">1 pt</div>
+        <div class="nivel-desc">No hubo demo real o fue completamente disfuncional. El grupo no pudo presentar ni defender su videojuego ante el jurado.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="obs-section">
+    <div class="obs-title">Observaciones del jurado</div>
+    <textarea class="obs-field" placeholder="Rival elegido (Argelia / Austria / Jordania), bugs detectados, aspectos destacados del proceso con IA agéntica, sugerencias para el grupo..."></textarea>
+  </div>
+
+  <div class="calc-bar">
+    <div>
+      <div class="calc-label">Puntaje total obtenido</div>
+      <div>
+        <span class="calc-score" id="score-display">—</span>
+        <span class="calc-max"> / 50 pts</span>
+      </div>
+    </div>
+    <div id="nota-badge" style="display:none;" class="calc-nota"></div>
+    <div style="font-size:12px; color:var(--color-text-tertiary); text-align:right; line-height:1.6;">
+      45–50 Excelente · 35–44 Muy bueno<br>25–34 Suficiente · &lt;25 Insuficiente
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const scores = { c1: null, c2: null, c3: null, c4: null, c5: null };
+  document.querySelectorAll('.select-nivel').forEach(sel => {
+    sel.addEventListener('change', () => {
+      scores[sel.dataset.criterio] = sel.value ? parseInt(sel.value) : null;
+      updateScore();
+    });
+  });
+  function updateScore() {
+    const vals = Object.values(scores).filter(v => v !== null);
+    if (!vals.length) {
+      document.getElementById('score-display').textContent = '—';
+      document.getElementById('score-live').textContent = '—';
+      document.getElementById('nota-badge').style.display = 'none';
+      return;
+    }
+    const total = vals.reduce((a, b) => a + b, 0);
+    document.getElementById('score-display').textContent = total;
+    document.getElementById('score-live').textContent = total;
+    const badge = document.getElementById('nota-badge');
+    badge.style.display = 'inline-block';
+    if (total >= 45)      { badge.textContent = '⭐ Excelente';   badge.className = 'calc-nota nota-ex'; }
+    else if (total >= 35) { badge.textContent = '✓ Muy bueno';    badge.className = 'calc-nota nota-bien'; }
+    else if (total >= 25) { badge.textContent = '~ Suficiente';   badge.className = 'calc-nota nota-suf'; }
+    else                  { badge.textContent = '✗ Insuficiente'; badge.className = 'calc-nota nota-ins'; }
+  }
+</script>
